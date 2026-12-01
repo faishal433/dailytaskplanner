@@ -1,0 +1,278 @@
+/* ==========================================
+   1. VARIABEL (warna, bayangan, ukuran)
+   ========================================== */
+:root {
+  --bg: #e6e9ef;
+  --shadow-light: #ffffff;
+  --shadow-dark: #c3c9d6;
+
+  --text: #3d4455;
+  --text-muted: #8a93a6;
+
+  --accent: #6b7cff;
+  --success: #3fb68b;
+  --warning: #e8a23d;
+  --danger: #e5646e;
+
+  --radius: 24px;
+  --radius-sm: 16px;
+
+  /* Efek timbul (raised) */
+  --raised: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  --raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+
+  /* Efek tenggelam (pressed/inset) */
+  --inset: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+}
+
+/* ==========================================
+   2. RESET & PENGATURAN DASAR
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* ==========================================
+   3. HEADER
+   ========================================== */
+header {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   4. BENTO GRID (layout utama)
+   ========================================== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-areas:
+    "form  stats"
+    "list  list";
+  gap: 24px;
+}
+
+/* Gaya dasar semua kartu */
+main > section {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--raised);
+  padding: 28px;
+}
+
+main h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+#task-form-section { grid-area: form; }
+#stats-section     { grid-area: stats; }
+#task-list-section { grid-area: list; }
+
+/* ==========================================
+   5. FORM
+   ========================================== */
+#task-form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+#task-form label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+#task-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: var(--inset);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+}
+
+#task-input::placeholder {
+  color: var(--text-muted);
+}
+
+#task-input:focus {
+  box-shadow: var(--inset), 0 0 0 2px var(--accent);
+}
+
+/* Tombol umum (dipakai juga di daftar tugas) */
+button {
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  box-shadow: var(--inset);
+  transform: translateY(0);
+}
+
+/* ==========================================
+   6. STATISTIK (mini bento di dalam kartu)
+   ========================================== */
+#stats-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+}
+
+#stats-section h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+}
+
+.stat-item {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--inset);
+  padding: 16px;
+  text-align: center;
+}
+
+/* Total Tasks memanjang selebar kartu */
+.stat-item:first-of-type {
+  grid-column: 1 / -1;
+}
+
+.stat-item p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stat-item span {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+#total-tasks     { color: var(--accent); }
+#completed-tasks { color: var(--success); }
+#pending-tasks   { color: var(--warning); }
+
+/* ==========================================
+   7. DAFTAR TUGAS
+   ========================================== */
+#task-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+#task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+}
+
+/* Tugas yang sudah selesai */
+#task-list li.completed {
+  box-shadow: var(--inset);
+}
+
+#task-list li.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Tombol kecil di dalam item tugas */
+#task-list button {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+#task-list .delete-btn {
+  color: var(--danger);
+}
+
+/* Pesan saat daftar kosong */
+#empty-message {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 28px 16px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--inset);
+}
+
+/* Kelas bantu untuk menyembunyikan elemen (dipakai JavaScript nanti) */
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   8. FOOTER
+   ========================================== */
+footer {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   9. RESPONSIVE (tablet & HP)
+   ========================================== */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "form"
+      "stats"
+      "list";
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  main > section {
+    padding: 22px;
+  }
+}
